@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girija R | My Creative Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #303052;
+    background: #fff8e9;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    radial-gradient(circle at 10% 20%, #ffd6e7 0, transparent 25%),
+    radial-gradient(circle at 90% 30%, #c8f5ef 0, transparent 25%),
+    radial-gradient(circle at 50% 90%, #dcd6ff 0, transparent 30%),
+    #fff8e9;
+}
+
+/* Floating bubbles */
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    opacity: .5;
+    z-index: -1;
+    animation: float 8s infinite ease-in-out;
+}
+
+.b1 { width: 70px; height: 70px; background: #ff9ec4; top: 15%; left: 5%; }
+.b2 { width: 45px; height: 45px; background: #8de3d5; top: 60%; right: 8%; animation-delay: 2s; }
+.b3 { width: 90px; height: 90px; background: #c6b5ff; bottom: 5%; left: 20%; animation-delay: 4s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-35px) rotate(20deg); }
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 5px 20px #0000000c;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #ff6392;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #454568;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff6392;
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    padding: 130px 10% 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideIn 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.15;
+    color: #39345f;
+}
+
+.hero h1 span {
+    color: #ff6392;
+}
+
+.hero h3 {
+    margin: 20px 0;
+    color: #6b65a0;
+    font-size: 23px;
+}
+
+.hero p {
+    line-height: 1.9;
+    color: #686783;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    border-radius: 30px;
+    background: #ff6392;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 8px 20px #ff639255;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-6px) scale(1.05);
+}
+
+/* Cartoon mascot */
+.mascot-area {
+    width: 300px;
+    height: 300px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    animation: mascotBounce 3s infinite ease-in-out;
+}
+
+.mascot-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd0df, #d8d1ff);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 20px 50px #9b83b533;
+}
+
+.mascot {
+    font-size: 145px;
+    animation: wiggle 2s infinite ease-in-out;
+}
+
+.mascot-caption {
+    position: absolute;
+    bottom: -5px;
+    right: -10px;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000015;
+    font-weight: 700;
+    color: #ff6392;
+}
+
+@keyframes mascotBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes wiggle {
+    0%,100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Sections */
+section {
+    padding: 85px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 45px;
+    color: #39345f;
+}
+
+.section-title span {
+    color: #ff6392;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.85);
+    box-shadow: 0 10px 30px #7e70a51c;
+    border: 2px solid #ffffff;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotate(-1deg);
+    box-shadow: 0 18px 35px #ff9ec455;
+}
+
+.card h3 {
+    color: #ff6392;
+    margin-bottom: 15px;
+}
+
+.card p, .card li {
+    color: #696987;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+/* Skills */
+.skill {
+    margin: 15px 0;
+}
+
+.skill p {
+    font-weight: 600;
+}
+
+.skill-bar {
+    height: 12px;
+    background: #eee9fa;
+    border-radius: 20px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.skill-bar div {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #ff8bb0, #9b91ff);
+    animation: fillBar 2s ease;
+}
+
+@keyframes fillBar {
+    from { width: 0; }
+}
+
+/* Fun banner */
+.fun-banner {
+    text-align: center;
+    background: linear-gradient(120deg, #ffd7e6, #dcd6ff, #c9f5e9);
+    border-radius: 30px;
+    padding: 45px 25px;
+    margin: 30px 10%;
+}
+
+.fun-banner h2 {
+    color: #39345f;
+    margin-bottom: 12px;
+}
+
+.fun-banner p {
+    color: #686783;
+}
+
+/* Contact */
+.contact-card {
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px #7e70a522;
+}
+
+.contact-card p {
+    margin: 12px 0;
+    color: #686783;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #39345f;
+    color: white;
+    font-size: 13px;
+}
+
+/* Scroll animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Floating character stickers */
+.sticker {
+    position: fixed;
+    font-size: 35px;
+    z-index: 5;
+    pointer-events: none;
+    animation: stickerMove 5s infinite ease-in-out;
+}
+
+.sticker.one { top: 25%; right: 3%; }
+.sticker.two { bottom: 15%; left: 3%; animation-delay: 2s; }
+
+@keyframes stickerMove {
+    0%,100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-25px) rotate(10deg); }
+}
+
+/* Mobile */
+@media(max-width: 750px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .mascot-area {
+        width: 250px;
+        height: 250px;
+    }
+
+    .mascot-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .mascot {
+        font-size: 120px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<div class="sticker one">⭐</div>
+<div class="sticker two">🌈</div>
+
+<nav>
+    <div class="logo">Girija ✨</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Hey! I'm <span>Girija R</span> 👋</h1>
+        <h3>A Student • A Learner • A Dreamer</h3>
+        <p>
+            Welcome to my colourful little world! I am a first-year
+            engineering student who loves learning programming,
+            exploring technology and discovering new ideas.
+        </p>
+        <a href="#about" class="btn">Explore My World ✨</a>
+    </div>
+
+    <div class="mascot-area">
+        <div class="mascot-circle">
+            <div class="mascot">😜</div>
+        </div>
+        <div class="mascot-caption">Let's Learn! 🚀</div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+    <h2 class="section-title">About <span>Me 💗</span></h2>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>🌸 Who Am I?</h3>
+            <p>
+                I am Girija R, currently pursuing my first year
+                of Bachelor of Engineering at R.M.K. Engineering College.
+                I enjoy learning new things and improving myself every day.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 My Goal</h3>
+            <p>
+                My goal is to build strong technical knowledge,
+                improve my programming skills and become a confident
+                and responsible professional.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💡 My Personality</h3>
+            <p>
+                I am a positive-minded, self-motivated and quick learner.
+                I enjoy teamwork, creative thinking and solving problems.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="reveal">
+    <h2 class="section-title">My <span>Education 🎓</span></h2>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>🏫 College</h3>
+            <p><b>R.M.K. Engineering College</b></p>
+            <p>Bachelor of Engineering</p>
+            <p>First Year | 2026 – Present</p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Higher Secondary</h3>
+            <p><b>St. Mary's Matriculation Higher Secondary School</b></p>
+            <p>12th Standard</p>
+            <p>536 / 600 – 89.33%</p>
+        </div>
+
+        <div class="card">
+            <h3>✏️ SSLC</h3>
+            <p><b>St. Mary's Matriculation Higher Secondary School</b></p>
+            <p>10th Standard</p>
+            <p>469 / 500 – 93.80%</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+    <h2 class="section-title">My <span>Skills 💻</span></h2>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>💻 Technical Skills</h3>
+
+            <div class="skill">
+                <p>C Programming – Beginner</p>
+                <div class="skill-bar"><div style="width:45%"></div></div>
+            </div>
+
+            <div class="skill">
+                <p>Computer Knowledge</p>
+                <div class="skill-bar"><div style="width:65%"></div></div>
+            </div>
+
+            <div class="skill">
+                <p>Problem Solving</p>
+                <div class="skill-bar"><div style="width:60%"></div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🌟 Soft Skills</h3>
+            <ul>
+                <li>Communication</li>
+                <li>Teamwork</li>
+                <li>Adaptability</li>
+                <li>Time Management</li>
+                <li>Creativity</li>
+                <li>Quick Learning</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests" class="reveal">
+    <h2 class="section-title">My <span>Interests 🌈</span></h2>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>👩‍💻 Programming</h3>
+            <p>Learning programming languages and developing coding skills.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 Technology</h3>
+            <p>Exploring emerging technologies and new innovations.</p>
+        </div>
+
+        <div class="card">
+            <h3>🧩 Problem Solving</h3>
+            <p>Enjoying challenges and finding creative solutions.</p>
+        </div>
+
+        <div class="card">
+            <h3>📖 Continuous Learning</h3>
+            <p>Discovering new concepts and improving my knowledge.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CAREER OBJECTIVE -->
+<div class="fun-banner reveal">
+    <h2>My Little Dream, My Big Future 🚀</h2>
+    <p>
+        I want to strengthen my technical foundation, gain practical
+        experience through projects and activities, and grow into
+        a skilled and responsible engineering professional.
+    </p>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+    <h2 class="section-title">Let's <span>Connect 💌</span></h2>
+
+    <div class="contact-card">
+        <h3>Girija R</h3>
+        <p>📧 girijaravichandran08@gmail.com</p>
+        <p>📞 93425 63656</p>
+        <p>📍 Thiruvallur District, Tamil Nadu</p>
+
+        <a href="mailto:girijaravichandran08@gmail.com" class="btn">
+            Say Hello! 💗
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>Made with 💗 by Girija R | My Creative Portfolio © 2026</p>
+    <p>Dream Big • Learn More • Shine Bright ✨</p>
+</footer>
+
+<script>
+/* Reveal sections while scrolling */
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => observer.observe(element));
+
+/* Moving mascot expressions */
+const mascot = document.querySelector(".mascot");
+
+const expressions = ["😜", "😎", "🤩", "😊", "🥳"];
+let expressionIndex = 0;
+
+setInterval(() => {
+    expressionIndex = (expressionIndex + 1) % expressions.length;
+    mascot.textContent = expressions[expressionIndex];
+}, 2500);
+
+/* Mascot click action */
+mascot.addEventListener("click", () => {
+    mascot.textContent = "🥳";
+    mascot.style.transform = "scale(1.3) rotate(15deg)";
+
+    setTimeout(() => {
+        mascot.style.transform = "";
+        mascot.textContent = "😜";
+    }, 1000);
+});
+
+/* Smooth navigation */
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function() {
+        document.querySelectorAll('nav a').forEach(item => {
+            item.style.color = "";
+        });
+        this.style.color = "#ff6392";
+    });
+});
+</script>
+
+</body>
+</html>
